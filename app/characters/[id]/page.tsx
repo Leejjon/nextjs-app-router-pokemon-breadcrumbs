@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CustomBreadcrumbs from "@/components/custom-breadcrumbs";
 
 type CharacterPageProps = {
     params: {
@@ -35,7 +36,7 @@ export default async function CharacterPage(props: CharacterPageProps) {
         const character = await response.json() as CharacterDetails;
         const id = character.url.split('/').at(-1);
         return (
-            <>
+            <CustomBreadcrumbs labelOverrides={['Characters', character.name]}>
                 <h2 className="text-2xl font-bold">{character.name}</h2>
                 <p><b>Gender:</b> {character.gender}</p>
                 <p><b>Culture:</b> {character.culture}</p>
@@ -77,7 +78,7 @@ export default async function CharacterPage(props: CharacterPageProps) {
                       className="bg-gray-300 border-1 border-black rounded-md p-2 m-1 w-40"
                       href="../characters">Back to characters
                 </Link>
-            </>
+            </CustomBreadcrumbs>
         );
     } else {
         return (

@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import "./globals.css";
 import Link from 'next/link';
 import {ReactNode} from "react";
-import {ClientBreadcrumbs} from "@/components/client-breadcrumbs";
+import BreadcrumbsContentWrapper from "@/components/breadcrumbs-content-wrapper";
 
 export const metadata: Metadata = {
     title: "My Game of Thrones character app",
@@ -27,10 +27,9 @@ export default function RootLayout({
                 <Link href="/characters">Characters</Link>
                 <Link href="/books">Houses</Link>
             </div>
-            <div id="content" className="col-span-10 p-2">
-                <ClientBreadcrumbs/>
+            <BreadcrumbsContentWrapper>
                 {children}
-            </div>
+            </BreadcrumbsContentWrapper>
         </div>
         </body>
         </html>
