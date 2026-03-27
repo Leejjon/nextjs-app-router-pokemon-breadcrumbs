@@ -5,10 +5,10 @@ import Link from "next/link";
 import {Fragment} from "react";
 
 export type ClientBreadcrumbsProps = {
-    breadcrumbDisplayLabelOverrides: string[];
+    breadcrumbLabelOverrides: string[];
 };
 
-export function ClientBreadcrumbs({breadcrumbDisplayLabelOverrides}: ClientBreadcrumbsProps) {
+export function ClientBreadcrumbs({breadcrumbLabelOverrides}: ClientBreadcrumbsProps) {
     const pathname = usePathname();
     const pathSegments = pathname.split('/').filter(segment => segment !== '');
     return (
@@ -16,7 +16,7 @@ export function ClientBreadcrumbs({breadcrumbDisplayLabelOverrides}: ClientBread
             {pathname === '/' && <Link href="/" key="breadcrumb0">Home</Link>}
             {pathSegments.map((segment, index) => {
                 const renderBreadcrumbSeparation = index > 0 && ' -> ';
-                const labelOverride: string | undefined = breadcrumbDisplayLabelOverrides[index];
+                const labelOverride: string | undefined = breadcrumbLabelOverrides[index];
                 const label = labelOverride || segment;
                 const url = `/${pathSegments.slice(0, index + 1).join('/')}`;
                 return (

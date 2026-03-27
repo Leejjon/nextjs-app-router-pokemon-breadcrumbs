@@ -13,7 +13,7 @@ export default function BreadcrumbsContentWrapper({children}: PropsWithChildren)
     const [customBreadcrumbs, setCustomBreadcrumbs] = useState<string[]>([]);
     return (
         <div id="content" className="col-span-10 p-2">
-            <ClientBreadcrumbs breadcrumbDisplayLabelOverrides={customBreadcrumbs}/>
+            <ClientBreadcrumbs breadcrumbLabelOverrides={customBreadcrumbs}/>
             <BreadcrumbContext.Provider value={{setOverrides: setCustomBreadcrumbs}}>
                 {children}
             </BreadcrumbContext.Provider>
