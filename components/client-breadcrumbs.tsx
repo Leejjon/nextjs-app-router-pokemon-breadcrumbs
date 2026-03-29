@@ -13,7 +13,7 @@ export function ClientBreadcrumbs({breadcrumbLabelOverrides}: ClientBreadcrumbsP
     const pathSegments = pathname.split('/').filter(segment => segment !== '');
     return (
         <div className="mb-2">
-            {pathname === '/' && <Link href="/" key="breadcrumb0">Home</Link>}
+            <Link href="/" key="breadcrumb0">Home</Link>{pathname === '/' ? '' : ' -> '}
             {pathSegments.map((segment, index) => {
                 const renderBreadcrumbSeparation = index > 0 && ' -> ';
                 const labelOverride: string | undefined = breadcrumbLabelOverrides[index];
