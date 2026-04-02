@@ -25,7 +25,6 @@ export default function RootLayout({
                 <Link href="/">Home</Link>
                 <Link href="/books">Books</Link>
                 <Link href="/characters">Characters</Link>
-                <Link href="/books">Houses</Link>
             </div>
             <div id="content" className="col-span-10 p-2">
                 <ServerBreadcrumbs/>
