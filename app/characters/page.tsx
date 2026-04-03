@@ -15,16 +15,13 @@ type Character = {
 
 export default async function Characters({searchParams}: { searchParams: Promise<SearchParams> }) {
     const {page, pageSize} = await searchParams;
-
     const response = await fetch(
         `https://www.anapioficeandfire.com/api/characters?page=${page ?? 1}&pageSize=${pageSize ?? 5}`,
     );
 
     const enablePreviousButton = (page ? page > 1 : false);
-
     if (response.ok) {
         const characters = await response.json() as Character[];
-
         return (
             <>
                 <h2 className="text-2xl font-bold">Characters</h2>

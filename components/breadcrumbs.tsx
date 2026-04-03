@@ -4,7 +4,7 @@ import {headers} from 'next/headers';
 import Link from "next/link";
 import {Fragment} from "react";
 
-export default async function ServerBreadcrumbs() {
+export default async function Breadcrumbs() {
     const headersList = await headers();
     const path = headersList.get('x-url') || '';
     const pathSegments = path.split('/').filter(segment => segment !== '');
