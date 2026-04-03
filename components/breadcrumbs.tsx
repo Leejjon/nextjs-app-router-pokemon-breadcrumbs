@@ -10,7 +10,7 @@ export default async function Breadcrumbs() {
     const pathSegments = path.split('/').filter(segment => segment !== '');
     return (
         <div className="mb-2">
-            {path === '/' && <Link href="/" key="breadcrumb0">Home</Link>}
+            <Link href="/" key="breadcrumb0">Home</Link>{path === '/' ? '' : ' -> '}
             {pathSegments.map((segment, index) => {
                 const renderBreadcrumbSeparation = index > 0 && ' -> ';
                 const url = `/${pathSegments.slice(0, index + 1).join('/')}`;
